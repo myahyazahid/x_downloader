@@ -1,0 +1,7 @@
+{
+  "name": "xdownloader",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Download video, GIF & foto dari X/Twitter — pilih resolusi, nama file unik, share langsung dari aplikasi X."
+}

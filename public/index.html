@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8384f">
+<title>XDownloader - Download Video, GIF & Foto X/Twitter</title>
+<meta name="description" content="Download video, GIF, dan foto dari X/Twitter dalam kualitas apa pun. Gratis, cepat, tanpa login.">
+<meta property="og:title" content="XDownloader - Download Video X/Twitter">
+<meta property="og:description" content="Download video, GIF, dan foto dari X/Twitter dalam kualitas apa pun. Gratis, cepat, tanpa login.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#e8384f;--primary-hover:#d42e44;--primary-light:#fce8eb;--primary-lighter:#fff5f6;
+  --primary-soft:rgba(232,56,79,.08);--accent:#ff6b81;--accent-light:#ffb3bf;
+  --bg:#fefcfd;--card:#fff;--border:#f0d5d9;--border-light:#f8e8eb;
+  --text:#2d1f24;--text-2:#8c6b73;--muted:#a2858c;--surface:#faf0f2;--surface-alt:#f5e6e9;
+  --green:#22c55e;--amber:#f59e0b;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(ellipse 800px 600px at 20% 10%,rgba(232,56,79,.06) 0%,transparent 70%),
+  radial-gradient(ellipse 600px 500px at 80% 20%,rgba(255,107,129,.05) 0%,transparent 70%),
+  radial-gradient(ellipse 500px 400px at 50% 80%,rgba(232,56,79,.04) 0%,transparent 70%)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(rgba(232,56,79,.07) 1px,transparent 1px);background-size:28px 28px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font-family:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+header{position:relative;overflow:hidden;z-index:1}
+.topbar{height:4px;background:linear-gradient(90deg,rgba(232,56,79,0),var(--primary),rgba(232,56,79,0))}
+.deco{position:absolute;inset:0;pointer-events:none}
+.ring{position:absolute;border-radius:50%;border:1px solid}
+.r1{top:20px;left:46%;width:520px;height:520px;border-color:rgba(232,56,79,.07)}
+.r2{top:70px;left:56%;width:420px;height:420px;border-color:rgba(232,56,79,.05)}
+.dot{position:absolute;border-radius:50%;animation:float 6s ease-in-out infinite}
+.d1{top:170px;right:24%;width:13px;height:13px;background:rgba(232,56,79,.18)}
+.d2{top:260px;left:30%;width:8px;height:8px;background:rgba(255,107,129,.3);animation-delay:2s}
+.hero{position:relative;max-width:720px;margin:0 auto;padding:72px 16px 8px;text-align:center}
+.brand{display:inline-flex;align-items:center;gap:18px;margin-bottom:24px}
+.logo{flex:none;width:80px;height:80px;border-radius:22px;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;box-shadow:0 18px 36px -10px rgba(232,56,79,.5);transform:rotate(2deg)}
+.logo svg{width:38px;height:38px}
+.word{text-align:left}
+.word b{display:block;font-size:clamp(34px,10vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.word b span{color:var(--primary)}
+.word small{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;letter-spacing:.22em;color:var(--text-2);font-weight:500}
+.word small i{width:44px;height:2px;border-radius:2px;background:var(--primary)}
+.tag{margin:0 auto 6px;max-width:460px;font-size:clamp(18px,5vw,22px);font-weight:300;color:var(--text-2);line-height:1.5;text-wrap:balance}
+.tag strong{color:var(--text);font-weight:600}
+.perks{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;font-size:15px;color:var(--text-2)}
+.perks span{display:inline-flex;align-items:center;gap:7px}
+.perks span::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.perks span:first-child::before{background:var(--green)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar"></div>
+  <div class="deco" aria-hidden="true"><div class="ring r1"></div><div class="ring r2"></div><div class="dot d1"></div><div class="dot d2"></div></div>
+  <div class="hero">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></div>
+      <div class="word"><b>X<span>Down</span>loader</b><small><i></i>VIDEO DOWNLOADER</small></div>
+    </div>
+    <p class="tag">Download <strong>video, GIF & foto</strong> dari X/Twitter dalam kualitas apa pun.</p>
+    <div class="perks"><span>Gratis</span><span>Cepat</span><span>Tanpa login</span></div>
+  </div>
+</header>
+
+<style>
+main{position:relative;z-index:1;width:100%;max-width:640px;margin:0 auto;padding:32px 16px 24px;flex:1}
+.box{background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border:1px solid var(--border-light);border-radius:24px;padding:10px;box-shadow:0 20px 50px -24px rgba(232,56,79,.35);transition:box-shadow .2s,border-color .2s}
+.box:focus-within{border-color:var(--accent-light);box-shadow:0 0 0 4px var(--primary-soft),0 20px 50px -24px rgba(232,56,79,.35)}
+.field{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 16px}
+.field>svg{flex:none;width:22px;height:22px;color:var(--muted)}
+.field input{flex:1;border:0;outline:0;background:transparent;font:400 17px inherit;font-family:inherit;color:var(--text);padding:8px 0}
+.field input::placeholder{color:var(--muted)}
+.icon-btn{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--text-2);display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{background:var(--surface)}
+.icon-btn svg{width:22px;height:22px}
+.go{width:100%;min-height:58px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font:700 18px inherit;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 12px 26px -10px rgba(232,56,79,.6);transition:opacity .2s,transform .15s}
+.go svg{width:22px;height:22px}
+.go:disabled{opacity:.38;box-shadow:none;cursor:not-allowed}
+.go:not(:disabled):active{transform:scale(.985)}
+.spin{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite}
+:focus-visible{outline:3px solid var(--accent-light);outline-offset:2px}
+.meta{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 0;margin:24px 0 0;font-size:14px;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:6px;padding:0 12px;white-space:nowrap}
+.meta span+span{border-left:1.5px solid var(--border)}
+.meta svg{width:18px;height:18px}
+.err{display:none;margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--primary-lighter);border:1px solid var(--border);color:var(--primary-hover);font-size:14px;font-weight:500;animation:up .25s ease both}
+.err.on{display:flex;gap:10px;align-items:flex-start}
+.err svg{flex:none;width:18px;height:18px;margin-top:1px}
+.sep{height:1px;margin:40px 0 0;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+</style>
+<main>
+  <form class="box" id="f" novalidate>
+    <div class="field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>
+      <label for="url" class="sr">Link tweet</label>
+      <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="Tempel link tweet di sini...">
+      <button type="button" class="icon-btn" id="paste" aria-label="Tempel dari clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h1.5A2.5 2.5 0 0 1 20 7.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5v-11A2.5 2.5 0 0 1 6.5 5H8"/></svg></button>
+    </div>
+    <button class="go" id="go" type="submit" disabled></button>
+  </form>
+  <div class="meta">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>MP4 · JPG</span>
+    <span>Sampai 1080p</span>
+    <span>x.com & twitter.com</span>
+  </div>
+  <div class="err" id="err" role="alert"></div>
+
+<style>
+.sec{margin-top:32px}
+.empty{text-align:center;padding:4px 0 6px}
+.tiles{display:flex;justify-content:center;gap:clamp(12px,4vw,26px);margin-bottom:24px}
+.tile{width:clamp(84px,24vw,124px);aspect-ratio:3/2;border-radius:18px;background:rgba(252,232,235,.55);border:1px solid var(--border-light);display:grid;place-items:center;color:var(--accent-light)}
+.tile:nth-child(1){transform:rotate(-2deg)}.tile:nth-child(2){transform:translateY(10px)}.tile:nth-child(3){transform:rotate(2deg)}
+.tile svg{width:30px;height:30px}
+.empty p{margin:0;font-size:16px;color:var(--muted)}
+.proc{background:var(--card);border:1px solid var(--border-light);border-radius:22px;padding:22px;text-align:center;animation:up .3s ease both}
+.proc b{display:block;font-size:16px;margin:14px 0 4px}
+.proc p{margin:0;font-size:14px;color:var(--text-2)}
+.ring-spin{width:46px;height:46px;margin:0 auto;border-radius:50%;border:3px solid var(--primary-light);border-top-color:var(--primary);animation:spin .9s linear infinite}
+.track{position:relative;height:4px;border-radius:4px;background:var(--surface-alt);overflow:hidden;margin-top:18px}
+.track i{position:absolute;inset:0;width:40%;border-radius:4px;background:linear-gradient(90deg,var(--primary),var(--accent));animation:bar 1.2s ease-in-out infinite}
+
+.result{background:var(--card);border:1px solid var(--border-light);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -28px rgba(232,56,79,.4);animation:up .35s ease both}
+.tw{padding:16px 16px 14px;border-bottom:1px solid var(--border-light)}
+.who{display:flex;align-items:center;gap:10px}
+.av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--surface-alt);object-fit:cover}
+.who-t{flex:1}
+.who-t b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who-t span{font-size:13px;color:var(--muted)}
+.open{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;background:var(--surface);color:var(--text-2);font-size:13px;font-weight:600;text-decoration:none}
+.open svg{width:14px;height:14px}
+.txt{margin:12px 0 0;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.txt.full{display:block}
+.more-t{border:0;background:none;color:var(--primary);font:600 13px inherit;font-family:inherit;padding:4px 0;cursor:pointer}
+.stats{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--text-2)}
+.stats span{display:inline-flex;align-items:center;gap:5px}
+.stats svg{width:15px;height:15px;color:var(--muted)}
+.tabs{display:flex;gap:8px;padding:12px 16px 0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--border-light);background:#fff;color:var(--text-2);font-weight:600;font-size:13px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+.stage{margin:12px 16px 0;border-radius:16px;overflow:hidden;background:#1d1418;position:relative;display:grid;place-items:center;max-height:420px}
+.stage video,.stage img{display:block;width:100%;max-height:420px;object-fit:contain;background:#1d1418}
+.chip{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.5);padding:4px 9px;border-radius:8px;pointer-events:none}
+.rbody{padding:14px 16px 18px}
+.rlbl{font-size:13px;font-weight:600;color:var(--text-2);margin:4px 0 10px}
+.opts{display:grid;gap:10px}
+.res{position:relative;display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;border:1.5px solid var(--border-light);background:var(--surface);cursor:pointer;transition:border-color .15s,background .15s}
+.res input{position:absolute;opacity:0;pointer-events:none}
+.res .radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center}
+.res .radio::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--primary);transform:scale(0);transition:transform .15s}
+.res:has(input:checked){border-color:var(--primary);background:var(--primary-lighter)}
+.res:has(input:checked) .radio{border-color:var(--primary)}
+.res:has(input:checked) .radio::after{transform:scale(1)}
+.res:has(input:focus-visible){outline:3px solid var(--accent-light);outline-offset:2px}
+.rq{flex:1;font-weight:700;font-size:15px}
+.rq small{display:block;font-weight:500;font-size:12px;color:var(--text-2);margin-top:1px}
+.badge{flex:none;font-size:11px;font-weight:700;color:#fff;padding:3px 8px;border-radius:7px}
+.b-fhd{background:var(--green)}.b-hd{background:var(--primary)}.b-sd{background:var(--amber)}.b-x{background:#a2858c}
+.size{flex:none;font-size:13px;font-weight:600;color:var(--text-2);white-space:nowrap}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:14px}
+.dlbig{min-height:54px;border-radius:16px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;text-decoration:none;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 12px 26px -10px rgba(232,56,79,.6)}
+.dlbig svg{width:20px;height:20px}
+.dlbig.done{background:var(--green);box-shadow:0 12px 26px -10px rgba(34,197,94,.5)}
+.sec-btn{min-height:54px;padding:0 16px;border-radius:16px;border:1.5px solid var(--border);background:#fff;color:var(--text);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.sec-btn svg{width:18px;height:18px;color:var(--primary)}
+.all{width:100%;margin-top:10px;justify-content:center}
+.note{margin:12px 0 0;font-size:12px;color:var(--muted);text-align:center}
+.again{display:block;margin:6px auto 0;border:0;background:none;color:var(--text-2);font:600 14px inherit;font-family:inherit;cursor:pointer;min-height:44px}
+</style>
+  <div class="sep"></div>
+  <section class="sec" id="out" aria-live="polite"></section>
+
+<style>
+.card2{margin-top:28px;background:var(--card);border:1px solid var(--border-light);border-radius:22px;padding:16px}
+.h2row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.h2row h2{margin:0;font-size:16px;font-weight:700}
+.link-btn{border:0;background:none;color:var(--text-2);font:600 13px inherit;font-family:inherit;cursor:pointer;min-height:36px;padding:0 6px}
+.hist{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.hist button{width:100%;display:flex;align-items:center;gap:12px;padding:8px;border:0;border-radius:14px;background:transparent;text-align:left;cursor:pointer;color:var(--text)}
+.hist button:hover{background:var(--surface)}
+.hist img{flex:none;width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--surface-alt)}
+.hist .ht{flex:1}
+.hist .ht b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist .ht span{display:block;font-size:13px;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist time{flex:none;font-size:12px;color:var(--muted)}
+.install{display:flex;gap:14px;align-items:center}
+.install .ii{flex:none;width:48px;height:48px;border-radius:14px;background:var(--primary-lighter);border:1px solid var(--border-light);display:grid;place-items:center;color:var(--primary)}
+.install .ii svg{width:24px;height:24px}
+.install p{margin:2px 0 0;font-size:13px;color:var(--text-2);line-height:1.5}
+.install b{font-size:15px}
+.inst-btn{margin-top:12px;width:100%;min-height:46px;border-radius:14px;border:0;background:var(--text);color:#fff;font:700 15px inherit;font-family:inherit;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--text);color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:12px;z-index:9;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{position:relative;z-index:1}
+.fin{max-width:640px;margin:0 auto;padding:12px 16px calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--muted)}
+</style>
+  <section class="card2" id="histBox" hidden>
+    <div class="h2row"><h2>Riwayat</h2><button type="button" class="link-btn" id="clearHist">Hapus</button></div>
+    <ul class="hist" id="hist"></ul>
+  </section>
+
+  <section class="card2" id="installBox">
+    <div class="install">
+      <div class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7m0 0-3-3m3 3 3-3M10 18.5h4"/></svg></div>
+      <div><b>Share langsung dari aplikasi X</b><p id="installTxt">Pasang XDownloader di HP, lalu di aplikasi X tap <b>Bagikan</b> → <b>XDownloader</b>. Video langsung diproses.</p></div>
+    </div>
+    <button type="button" class="inst-btn" id="installBtn" hidden>Pasang XDownloader</button>
+  </section>
+</main>
+<footer><div class="fin">XDownloader · Gunakan untuk konten yang boleh kamu simpan</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const human=n=>{if(!n)return"";const u=["B","KB","MB","GB"];let i=0;while(n>=1024&&i<3){n/=1024;i++}return n.toFixed(i>1?1:0)+" "+u[i]};
+const compact=n=>n==null?"":n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":String(n);
+const dur=s=>{if(!s)return"";s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return"baru";if(m<60)return m+" mnt";const h=Math.round(m/60);if(h<24)return h+" jam";return Math.round(h/24)+" hr"};
+const ICON={
+  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 15v2.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>',
+  err:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
+  ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5c-2.2 4.6-9.2 9-9.2 9z"/></svg>',
+  rt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v6M17 17H7v-6M14 10l3 3 3-3M10 14l-3-3-3 3"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  reply:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'
+};
+const EMPTY=`<div class="empty"><div class="tiles">
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></div>
+  <div class="tile">${ICON.dl}</div>
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></div>
+</div><p>Tempel link tweet di atas untuk mulai</p></div>`;
+
+const input=$("#url"),go=$("#go"),out=$("#out");
+let busy=false;
+const tweetId=s=>(String(s).match(/(?:twitter|x|fxtwitter|vxtwitter|fixupx|fixvx|twittpr)\.com\/(?:#!\/)?(?:\w+|i(?:\/web)?)\/status(?:es)?\/(\d{5,25})/i)||[])[1];
+const findLink=s=>{const m=String(s||"").match(/https?:\/\/(?:www\.|mobile\.)?(?:twitter|x|fxtwitter|vxtwitter|fixupx|fixvx)\.com\/\S+/i);return m?m[0]:""};
+const sync=()=>{go.disabled=busy||!input.value.trim()};
+function setBusy(b){busy=b;go.innerHTML=b?'<div class="spin"></div><span>Memproses...</span>':ICON.dl+'<span>Download</span>';sync()}
+function showErr(m){const e=$("#err");e.innerHTML=m?ICON.err+'<span>'+esc(m)+'</span>':"";e.classList.toggle("on",!!m)}
+let tT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2200)}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+setBusy(false);out.innerHTML=EMPTY;
+input.addEventListener("input",()=>{sync();showErr("")});
+$("#paste").addEventListener("click",async()=>{
+  try{const t=(await navigator.clipboard.readText()||"").trim();if(t){input.value=findLink(t)||t;sync();input.focus();if(tweetId(input.value))$("#f").requestSubmit()}}catch{input.focus();toast("Tekan lama kotak link lalu pilih Tempel")}
+});
+$("#f").addEventListener("submit",e=>{e.preventDefault();run(input.value.trim())});
+
+async function run(raw){
+  const id=tweetId(raw)||(/^\d{5,25}$/.test(raw)?raw:"");
+  if(!id){showErr("Link tidak dikenali. Tempel link tweet seperti https://x.com/nama/status/123...");return}
+  showErr("");setBusy(true);
+  out.innerHTML=`<div class="proc"><div class="ring-spin"></div><b>Memproses tweet...</b><p>Mengambil video, GIF, foto, dan resolusi yang tersedia</p><div class="track"><i></i></div></div>`;
+  try{
+    const r=await fetch("/api/tweet?id="+id);
+    let d;try{d=await r.json()}catch{d={error:"Server membalas tidak terduga (HTTP "+r.status+")"}}
+    if(!r.ok||!d.media)throw new Error(d.error||"Gagal mengambil tweet.");
+    render(d);addHist(d);
+  }catch(err){out.innerHTML=EMPTY;showErr(err.message||"Gagal memproses tweet.")}
+  finally{setBusy(false)}
+}
+
+function badge(v,type){
+  if(type==="photo")return["b-hd","Foto"];
+  const q=Math.min(v.width||0,v.height||0)||v.height||0;
+  if(q>=1080)return["b-fhd","Full HD"];if(q>=720)return["b-hd","HD"];if(q>=480)return["b-sd","SD"];return["b-x","Low"];
+}
+const dlHref=v=>"/api/download?url="+encodeURIComponent(v.url)+"&name="+encodeURIComponent(v.filename||"");
+const label=(m)=>m.type==="photo"?"Foto":m.type==="gif"?"GIF":"Video";
+
+function render(d){
+  let cur=0;const many=d.media.length>1;
+  const st=d.stats||{};
+  const stat=(ic,n,t)=>n==null?"":`<span title="${t}">${ICON[ic]}${esc(compact(n))}</span>`;
+  out.innerHTML=`<div class="result">
+    <div class="tw">
+      <div class="who">${d.author.avatar?`<img class="av" src="${esc(d.author.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:'<div class="av"></div>'}
+        <div class="who-t"><b>${esc(d.author.name||"Tanpa nama")}</b><span>@${esc(d.author.handle||"")}</span></div>
+        <a class="open" href="${esc(d.url)}" target="_blank" rel="noopener">Buka di X${ICON.ext}</a></div>
+      ${d.text?`<p class="txt" id="txt">${esc(d.text)}</p><button type="button" class="more-t" id="moreT" hidden>Lihat semua</button>`:""}
+      <div class="stats">${stat("reply",st.replies,"Balasan")}${stat("rt",st.retweets,"Repost")}${stat("heart",st.likes,"Suka")}${stat("eye",st.views,"Dilihat")}</div>
+    </div>
+    ${many?`<div class="tabs" role="tablist">${d.media.map((m,i)=>`<button type="button" class="tab" role="tab" data-i="${i}" aria-selected="${i===0}">${label(m)} ${i+1}</button>`).join("")}</div>`:""}
+    <div id="panel"></div>
+  </div>`;
+  const txt=$("#txt"),more=$("#moreT");
+  if(txt&&txt.scrollHeight>txt.clientHeight+2){more.hidden=false;more.onclick=()=>{txt.classList.toggle("full");more.textContent=txt.classList.contains("full")?"Sembunyikan":"Lihat semua"}}
+  out.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{cur=+b.dataset.i;out.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));panel()}));
+
+  function panel(){
+    const m=d.media[cur];const isP=m.type==="photo";
+    const preview=isP?`<img src="${esc(m.variants[0].url.replace("name=orig","name=medium"))}" alt="Foto ${cur+1} dari tweet">`
+      :`<video ${m.type==="gif"?"autoplay loop muted":"controls"} playsinline preload="metadata" poster="${esc(m.thumb||"")}" src="${esc(m.variants[m.variants.length-1].url)}"></video>`;
+    $("#panel").innerHTML=`
+      <div class="stage">${preview}<span class="chip">${label(m)}${m.duration&&m.type!=="gif"?" · "+dur(m.duration):""}</span></div>
+      <div class="rbody">
+        ${isP?"":`<div class="rlbl">Pilih resolusi</div>`}
+        <div class="opts">${m.variants.map((v,i)=>{const[c,t]=badge(v,m.type);const q=isP?"Kualitas asli":(Math.min(v.width,v.height)||v.height)+"p";
+          return `<label class="res"><input type="radio" name="q" value="${i}" ${i===0?"checked":""}><span class="radio"></span><span class="rq">${esc(q)}<small>${isP?esc((v.width||"?")+"×"+(v.height||"?")):esc(v.width+"×"+v.height)+(m.type==="gif"?" · GIF (MP4)":" · MP4")}</small></span><span class="badge ${c}">${t}</span><span class="size">${v.size?"≈ "+esc(human(v.size)):""}</span></label>`}).join("")}</div>
+        <div class="acts"><a class="dlbig" id="dl" href="#">${ICON.dl}<span>Download</span></a><button type="button" class="sec-btn" id="copy" aria-label="Salin link langsung">${ICON.link}<span>Salin</span></button></div>
+        ${many?`<button type="button" class="sec-btn all" id="all">${ICON.dl}<span>Download semua (${d.media.length} media)</span></button>`:""}
+        <p class="note">File langsung masuk ke folder Download di HP-mu.</p>
+        <button type="button" class="again" id="again">Download tweet lain</button>
+      </div>`;
+    const dl=$("#dl");
+    const sel=()=>m.variants[+(out.querySelector('input[name=q]:checked')||{value:0}).value];
+    const upd=()=>{const v=sel();dl.href=dlHref(v);dl.classList.remove("done");dl.lastElementChild.textContent="Download"+(v.size?" (≈ "+human(v.size)+")":"")};
+    out.querySelectorAll('input[name=q]').forEach(r=>r.addEventListener("change",upd));upd();
+    dl.addEventListener("click",()=>setTimeout(()=>{dl.classList.add("done");dl.lastElementChild.textContent="Download dimulai";toast("Unduhan dimulai: "+sel().filename)},150));
+    $("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(sel().url);toast("Link langsung disalin")}catch{toast("Gagal menyalin link")}});
+    const all=$("#all");
+    if(all)all.addEventListener("click",()=>{d.media.forEach((mm,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=dlHref(mm.variants[0]);a.rel="noopener";document.body.appendChild(a);a.click();a.remove()},i*900));toast("Mengunduh "+d.media.length+" file... izinkan jika Chrome bertanya")});
+    $("#again").addEventListener("click",()=>{input.value="";sync();out.innerHTML=EMPTY;window.scrollTo({top:0,behavior:"smooth"});input.focus()});
+  }
+  panel();
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* Riwayat */
+function addHist(d){
+  const h=store.get("xdl-hist",[]).filter(x=>x.id!==d.id);
+  h.unshift({id:d.id,url:d.url,name:d.author.name,handle:d.author.handle,text:(d.text||"").slice(0,90),thumb:d.media[0].thumb||"",n:d.media.length,t:Date.now()});
+  store.set("xdl-hist",h.slice(0,10));drawHist();
+}
+function drawHist(){
+  const h=store.get("xdl-hist",[]);$("#histBox").hidden=!h.length;
+  $("#hist").innerHTML=h.map(x=>`<li><button type="button" data-u="${esc(x.url)}"><img src="${esc(x.thumb)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.visibility='hidden'"><span class="ht"><b>${esc(x.name||"@"+x.handle)}</b><span>${esc(x.text||x.n+" media")}</span></span><time>${esc(ago(x.t))}</time></button></li>`).join("");
+}
+$("#hist").addEventListener("click",e=>{const b=e.target.closest("button[data-u]");if(!b)return;input.value=b.dataset.u;sync();window.scrollTo({top:0,behavior:"smooth"});run(b.dataset.u)});
+$("#clearHist").addEventListener("click",()=>{store.set("xdl-hist",[]);drawHist();toast("Riwayat dihapus")});
+drawHist();
+
+/* PWA: pasang & share target */
+let deferred=null;
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+if(standalone){$("#installTxt").innerHTML="Sudah terpasang. Di aplikasi X tap <b>Bagikan</b> → <b>XDownloader</b> untuk langsung mengunduh."}
+else if(/iphone|ipad/i.test(navigator.userAgent)){$("#installTxt").innerHTML="Di Safari tap <b>Bagikan</b> → <b>Tambah ke Layar Utama</b> supaya XDownloader bisa dibuka seperti aplikasi."}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("#installBtn").hidden=false});
+$("#installBtn").addEventListener("click",async()=>{if(!deferred){toast("Buka menu ⋮ Chrome → Tambahkan ke layar utama");return}deferred.prompt();const c=await deferred.userChoice;deferred=null;$("#installBtn").hidden=true;if(c.outcome==="accepted")toast("XDownloader dipasang")});
+addEventListener("appinstalled",()=>{$("#installBtn").hidden=true;toast("XDownloader terpasang")});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+
+const qs=new URLSearchParams(location.search);
+const shared=findLink([qs.get("url"),qs.get("text"),qs.get("title")].join(" "));
+if(shared){history.replaceState(null,"","/");input.value=shared;sync();run(shared)}
+else{const last=store.get("xdl-last","");if(last){input.value=last;sync()}}
+input.addEventListener("change",()=>store.set("xdl-last",input.value.trim()));
+}
+</script>
+</body>
+</html>
