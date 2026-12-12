@@ -1,4 +1,5 @@
 import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 
 // Proxy unduhan dari CDN Twitter/X, dengan nama file yang rapi & unik
 const ALLOWED = ['video.twimg.com', 'pbs.twimg.com'];
@@ -49,9 +50,10 @@ export default async function handler(req, res) {
     res.setHeader('Content-Disposition', `attachment; filename="${filename}"; filename*=UTF-8''${encodeURIComponent(filename)}`);
     res.setHeader('Cache-Control', 'no-store');
     if (!up.body) return res.end();
-    Readable.fromWeb(up.body).on('error', () => res.end()).pipe(res);
+    // pipeline ikut menutup koneksi ke sumber kalau unduhan dibatalkan
+    await pipeline(Readable.fromWeb(up.body), res);
   } catch (err) {
     if (!res.headersSent) res.status(500).json({ error: 'Gagal mengunduh: ' + err.message });
-    else res.end();
+    else res.destroy(); // putus, supaya file tidak utuh tidak dianggap selesai
   }
 }
