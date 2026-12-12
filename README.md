@@ -24,5 +24,5 @@ vercel.json       Output directory: public
 Import repo ini di Vercel → Framework: **Other**, tanpa build command, Output Directory `public`.
 
 ## API
-- `GET /api/tweet?id=<id tweet atau link>` → `{ id, url, text, author, stats, media: [{ type, thumb, duration, variants: [{ url, width, height, bitrate, size, filename }] }] }`
+- `GET /api/tweet?id=<id tweet atau link>` → `{ id, url, text, author, stats, media: [{ type, thumb, duration, variants: [{ url, width, height, bitrate, size, approx, filename }] }] }`
 - `GET /api/download?url=<url media twimg>&name=<nama file>` → file sebagai attachment

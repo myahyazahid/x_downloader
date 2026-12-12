@@ -83,12 +83,12 @@ main{position:relative;z-index:1;width:100%;max-width:640px;margin:0 auto;paddin
 .box:focus-within{border-color:var(--accent-light);box-shadow:0 0 0 4px var(--primary-soft),0 20px 50px -24px rgba(232,56,79,.35)}
 .field{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 16px}
 .field>svg{flex:none;width:22px;height:22px;color:var(--muted)}
-.field input{flex:1;border:0;outline:0;background:transparent;font:400 17px inherit;font-family:inherit;color:var(--text);padding:8px 0}
+.field input{flex:1;border:0;outline:0;background:transparent;font-family:inherit;font-weight:400;font-size:17px;color:var(--text);padding:8px 0}
 .field input::placeholder{color:var(--muted)}
 .icon-btn{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--text-2);display:grid;place-items:center;cursor:pointer}
 .icon-btn:hover{background:var(--surface)}
 .icon-btn svg{width:22px;height:22px}
-.go{width:100%;min-height:58px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font:700 18px inherit;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 12px 26px -10px rgba(232,56,79,.6);transition:opacity .2s,transform .15s}
+.go{width:100%;min-height:58px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-family:inherit;font-weight:700;font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 12px 26px -10px rgba(232,56,79,.6);transition:opacity .2s,transform .15s}
 .go svg{width:22px;height:22px}
 .go:disabled{opacity:.38;box-shadow:none;cursor:not-allowed}
 .go:not(:disabled):active{transform:scale(.985)}
@@ -146,7 +146,7 @@ main{position:relative;z-index:1;width:100%;max-width:640px;margin:0 auto;paddin
 .open svg{width:14px;height:14px}
 .txt{margin:12px 0 0;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .txt.full{display:block}
-.more-t{border:0;background:none;color:var(--primary);font:600 13px inherit;font-family:inherit;padding:4px 0;cursor:pointer}
+.more-t{border:0;background:none;color:var(--primary);font-family:inherit;font-weight:600;font-size:13px;padding:4px 0;cursor:pointer}
 .stats{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--text-2)}
 .stats span{display:inline-flex;align-items:center;gap:5px}
 .stats svg{width:15px;height:15px;color:var(--muted)}
@@ -181,7 +181,8 @@ main{position:relative;z-index:1;width:100%;max-width:640px;margin:0 auto;paddin
 .sec-btn svg{width:18px;height:18px;color:var(--primary)}
 .all{width:100%;margin-top:10px;justify-content:center}
 .note{margin:12px 0 0;font-size:12px;color:var(--muted);text-align:center}
-.again{display:block;margin:6px auto 0;border:0;background:none;color:var(--text-2);font:600 14px inherit;font-family:inherit;cursor:pointer;min-height:44px}
+.note a{color:var(--primary);font-weight:600}
+.again{display:block;margin:6px auto 0;border:0;background:none;color:var(--text-2);font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;min-height:44px}
 </style>
   <div class="sep"></div>
   <section class="sec" id="out" aria-live="polite"></section>
@@ -190,7 +191,7 @@ main{position:relative;z-index:1;width:100%;max-width:640px;margin:0 auto;paddin
 .card2{margin-top:28px;background:var(--card);border:1px solid var(--border-light);border-radius:22px;padding:16px}
 .h2row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .h2row h2{margin:0;font-size:16px;font-weight:700}
-.link-btn{border:0;background:none;color:var(--text-2);font:600 13px inherit;font-family:inherit;cursor:pointer;min-height:36px;padding:0 6px}
+.link-btn{border:0;background:none;color:var(--text-2);font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;min-height:36px;padding:0 6px}
 .hist{display:grid;gap:4px;margin:0;padding:0;list-style:none}
 .hist button{width:100%;display:flex;align-items:center;gap:12px;padding:8px;border:0;border-radius:14px;background:transparent;text-align:left;cursor:pointer;color:var(--text)}
 .hist button:hover{background:var(--surface)}
@@ -204,7 +205,7 @@ main{position:relative;z-index:1;width:100%;max-width:640px;margin:0 auto;paddin
 .install .ii svg{width:24px;height:24px}
 .install p{margin:2px 0 0;font-size:13px;color:var(--text-2);line-height:1.5}
 .install b{font-size:15px}
-.inst-btn{margin-top:12px;width:100%;min-height:46px;border-radius:14px;border:0;background:var(--text);color:#fff;font:700 15px inherit;font-family:inherit;cursor:pointer}
+.inst-btn{margin-top:12px;width:100%;min-height:46px;border-radius:14px;border:0;background:var(--text);color:#fff;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--text);color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:12px;z-index:9;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 footer{position:relative;z-index:1}
@@ -317,15 +318,16 @@ function render(d){
       <div class="rbody">
         ${isP?"":`<div class="rlbl">Pilih resolusi</div>`}
         <div class="opts">${m.variants.map((v,i)=>{const[c,t]=badge(v,m.type);const q=isP?"Kualitas asli":(Math.min(v.width,v.height)||v.height)+"p";
-          return `<label class="res"><input type="radio" name="q" value="${i}" ${i===0?"checked":""}><span class="radio"></span><span class="rq">${esc(q)}<small>${isP?esc((v.width||"?")+"×"+(v.height||"?")):esc(v.width+"×"+v.height)+(m.type==="gif"?" · GIF (MP4)":" · MP4")}</small></span><span class="badge ${c}">${t}</span><span class="size">${v.size?"≈ "+esc(human(v.size)):""}</span></label>`}).join("")}</div>
+          return `<label class="res"><input type="radio" name="q" value="${i}" ${i===0?"checked":""}><span class="radio"></span><span class="rq">${esc(q)}<small>${isP?esc((v.width||"?")+"×"+(v.height||"?")):esc(v.width+"×"+v.height)+(m.type==="gif"?" · GIF (MP4)":" · MP4")}</small></span><span class="badge ${c}">${t}</span><span class="size">${v.size?(v.approx?"≈ ":"")+esc(human(v.size)):""}</span></label>`}).join("")}</div>
         <div class="acts"><a class="dlbig" id="dl" href="#">${ICON.dl}<span>Download</span></a><button type="button" class="sec-btn" id="copy" aria-label="Salin link langsung">${ICON.link}<span>Salin</span></button></div>
         ${many?`<button type="button" class="sec-btn all" id="all">${ICON.dl}<span>Download semua (${d.media.length} media)</span></button>`:""}
         <p class="note">File langsung masuk ke folder Download di HP-mu.</p>
+        <p class="note">Download gagal atau terputus? <a id="direct" href="#" target="_blank" rel="noopener noreferrer">Buka file asli</a>, lalu simpan manual.</p>
         <button type="button" class="again" id="again">Download tweet lain</button>
       </div>`;
     const dl=$("#dl");
     const sel=()=>m.variants[+(out.querySelector('input[name=q]:checked')||{value:0}).value];
-    const upd=()=>{const v=sel();dl.href=dlHref(v);dl.classList.remove("done");dl.lastElementChild.textContent="Download"+(v.size?" (≈ "+human(v.size)+")":"")};
+    const upd=()=>{const v=sel();dl.href=dlHref(v);dl.classList.remove("done");dl.lastElementChild.textContent="Download"+(v.size?" ("+(v.approx?"≈ ":"")+human(v.size)+")":"");$("#direct").href=v.url};
     out.querySelectorAll('input[name=q]').forEach(r=>r.addEventListener("change",upd));upd();
     dl.addEventListener("click",()=>setTimeout(()=>{dl.classList.add("done");dl.lastElementChild.textContent="Download dimulai";toast("Unduhan dimulai: "+sel().filename)},150));
     $("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(sel().url);toast("Link langsung disalin")}catch{toast("Gagal menyalin link")}});

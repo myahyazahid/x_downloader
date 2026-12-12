@@ -4,9 +4,29 @@ const UA = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Geck
 
 const getJson = async (url) => {
   const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
-  if (!r.ok) throw new Error('HTTP ' + r.status);
+  if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { status: r.status });
   return r.json();
 };
+
+// Ukuran asli dari CDN. Kalau gagal, estimasi dari bitrate tetap dipakai.
+async function fillRealSize(v) {
+  try {
+    const r = await fetch(v.url, { method: 'HEAD', headers: { 'User-Agent': UA, Referer: 'https://x.com/' }, signal: AbortSignal.timeout(3000) });
+    const len = Number(r.headers.get('content-length'));
+    if (r.ok && len > 0) { v.size = len; v.approx = false; }
+  } catch {}
+}
+
+// Tentukan pesan error saat kedua sumber tidak memberi data tweet
+function sourceError(fx, syn) {
+  const note = syn.status === 'fulfilled' ? String(syn.value?.tombstone?.text?.text || '') : '';
+  if (/deleted/i.test(note)) return [404, 'Tweet ini sudah dihapus oleh pembuatnya.'];
+  if (/limits who can view|protected/i.test(note)) return [403, 'Akun ini membatasi siapa yang bisa melihat tweetnya.'];
+  const status = fx.status === 'rejected' ? fx.reason?.status : fx.value?.code;
+  if (status === 401) return [403, 'Tweet ini dari akun privat.'];
+  if (status === 404) return [404, 'Tweet tidak ditemukan. Mungkin sudah dihapus atau linknya salah.'];
+  return [503, 'Sumber data sedang bermasalah atau kena batas permintaan. Coba lagi sebentar.'];
+}
 
 function synToken(id) {
   return ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '');
@@ -47,7 +67,7 @@ function normVariants(list, duration, w, h) {
       const r = resOf(v.url, w, h);
       const bitrate = v.bitrate || 0;
       return { url: v.url, width: r.width, height: r.height, bitrate,
-        size: bitrate && duration ? Math.round(bitrate * duration / 8) : 0 };
+        size: bitrate && duration ? Math.round(bitrate * duration / 8) : 0, approx: true };
     })
     .filter(v => !seen.has(v.url) && seen.add(v.url))
     .sort((a, b) => (Math.min(b.width, b.height) - Math.min(a.width, a.height)) || (b.bitrate - a.bitrate));
@@ -87,7 +107,8 @@ function fromFx(t) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
+  // Default tanpa cache, supaya kegagalan sementara tidak nyangkut di CDN
+  res.setHeader('Cache-Control', 'no-store');
   const raw = String(req.query.id || req.query.url || '');
   const id = (raw.match(/status(?:es)?\/(\d{5,25})/) || raw.match(/^(\d{5,25})$/) || [])[1];
   if (!id) return res.status(400).json({ error: 'Link tweet tidak valid. Tempel link seperti https://x.com/user/status/123...' });
@@ -98,7 +119,10 @@ export default async function handler(req, res) {
   ]);
   const t = fx.status === 'fulfilled' ? fx.value.tweet : null;
   const s = syn.status === 'fulfilled' && syn.value && syn.value.__typename !== 'TweetTombstone' ? syn.value : null;
-  if (!t && !s) return res.status(404).json({ error: 'Tweet tidak ditemukan. Mungkin dihapus, akunnya privat, atau sedang dibatasi.' });
+  if (!t && !s) {
+    const [status, error] = sourceError(fx, syn);
+    return res.status(status).json({ error });
+  }
 
   // Media: syndication punya daftar resolusi paling lengkap; FxTwitter sebagai cadangan
   let media = s ? fromSyndication(s) : [];
@@ -119,6 +143,9 @@ export default async function handler(req, res) {
     m.index = i + 1;
   });
 
+  await Promise.all(media.filter(m => m.type !== 'photo').flatMap(m => m.variants.map(fillRealSize)));
+
+  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
   return res.status(200).json({
     id,
     url: `https://x.com/${handle || 'i'}/status/${id}`,
